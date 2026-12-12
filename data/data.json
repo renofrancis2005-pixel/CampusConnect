@@ -1,0 +1,7 @@
+{
+  "users": [
+    {"id": 1, "name": "College Admin", "email": "admin@campus.com", "password": "admin123", "role": "admin"},
+    {"id": 2, "name": "Faculty Member", "email": "faculty@campus.com", "password": "faculty123", "role": "faculty"},
+    {"id": 3, "name": "Student User", "email": "student@campus.com", "password": "student123", "role": "student"}
+  ]
+}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | CampusConnect</title>
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="login-body">
+  <header class="login-header">
+    <a href="index.html" class="brand"><span class="brand-icon">CC</span><span>CampusConnect</span></a>
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </header>
+  <main class="login-container">
+    <section class="login-welcome">
+      <span class="tagline">WELCOME BACK</span><h1>Your Campus.<br>Your Connection.</h1>
+      <p>Login to your college portal and access your academic information in one place.</p><div class="welcome-icon">🎓</div>
+    </section>
+    <section class="login-form-section"><div class="login-card">
+      <div class="login-title"><h2>Sign In</h2><p>Enter your account details to continue.</p></div>
+      <form id="loginForm">
+        <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" placeholder="Enter your email" autocomplete="username" required></div>
+        <div class="form-group"><label for="password">Password</label><input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required></div>
+        <div id="loginMessage" class="login-message" role="alert" aria-live="polite"></div>
+        <button type="submit" class="primary-btn login-btn" id="loginButton">Login to CampusConnect</button>
+      </form>
+      <div class="demo-credentials"><strong>Demo accounts</strong><br>Admin: admin@campus.com / admin123<br>Faculty: faculty@campus.com / faculty123<br>Student: student@campus.com / student123</div>
+      <div class="login-bottom"><p>Demo College Portal Website</p><a href="index.html">Return to Home</a></div>
+    </div></section>
+  </main>
+  <script src="js/auth.js"></script>
+</body>
+</html>

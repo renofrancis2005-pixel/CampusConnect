@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Access Denied | CampusConnect</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css"></head>
+<body><main class="error-page"><div class="error-content"><div class="error-code">403</div><h1>Access Denied!</h1><p>You do not have permission to access this page.</p><a href="login.html" class="primary-btn" id="returnDashboard">Return to Login</a><p class="error-home"><a href="index.html">Back to Home</a></p></div></main><script src="js/auth.js"></script><script>
+const currentUser = getCurrentUser();
+if (currentUser && DASHBOARDS[currentUser.role]) {
+  const button = document.getElementById("returnDashboard");
+  button.href = DASHBOARDS[currentUser.role];
+  button.textContent = "Return to Dashboard";
+}
+</script></body></html>

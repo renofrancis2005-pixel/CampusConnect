@@ -1,0 +1,6 @@
+@media(max-width:768px){
+.landing-header{padding:15px 4%}.landing-nav{gap:15px}.hero{flex-direction:column;text-align:center;padding:55px 6%}.hero-content p{margin-left:auto;margin-right:auto}.hero-visual{width:100%}.feature-grid{grid-template-columns:repeat(2,1fr)}.login-container{grid-template-columns:1fr}.login-welcome{padding:45px 8%;text-align:center}.login-welcome h1{font-size:35px}.welcome-icon{display:none}
+}
+@media(max-width:480px){
+.landing-header{flex-direction:column;gap:15px}.landing-nav{width:100%;justify-content:center;flex-wrap:wrap;gap:12px;font-size:13px}.brand{font-size:19px}.hero{padding:45px 5%}.hero h1{font-size:36px}.hero-content p{font-size:15px}.hero-card{padding:30px 18px}.section-padding{padding:50px 5%}.section-heading h2{font-size:25px}.feature-grid{grid-template-columns:1fr}.cta-section h2{font-size:24px}.login-header{padding:15px}.back-link{font-size:13px}.login-welcome{padding:35px 20px}.login-welcome h1{font-size:30px}.login-card{padding:25px 20px}.app-header{padding:0 12px}.menu-toggle{display:block}.app-user{display:none}.app-layout{position:relative}.app-sidebar{display:none;position:absolute;top:0;left:0;width:260px;height:100%;min-height:100vh;z-index:100}.app-sidebar.open{display:block}.app-main{padding:18px}.error-code{font-size:75px}
+}
