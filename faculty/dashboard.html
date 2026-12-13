@@ -1,5 +1,71 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Faculty Dashboard | CampusConnect</title><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/responsive.css"></head>
-<body data-required-role="faculty" data-data-url="../data/data.json" data-login-url="../login.html" data-access-denied-url="../access-denied.html">
-<div id="app-header"></div><div class="app-layout"><aside id="app-sidebar" class="app-sidebar"></aside><main class="app-main"><h1>Faculty Dashboard</h1><p>This is an integration placeholder. Member 3 will replace this area with their assigned module.</p></main></div>
-<script src="../js/auth.js"></script><script src="../js/navigation.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Dashboard | CampusConnect</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/faculty.css">
+</head>
+<body data-required-role="faculty"
+      data-data-url="../data/data.json"
+      data-login-url="../login.html"
+      data-access-denied-url="../access-denied.html">
+  <div id="app-header"></div>
+  <div class="app-layout">
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+    <main class="app-main">
+      <div class="fc-page-header">
+        <div class="fc-page-title-group">
+          <h1 id="welcomeHeading">Faculty Dashboard</h1>
+          <p class="fc-page-subtitle" id="welcomeSubtext">Loading your academic overview...</p>
+        </div>
+        <div class="fc-header-actions">
+          <a href="attendance.html" class="fc-btn fc-btn-secondary">Mark Attendance</a>
+          <a href="assignments.html" class="fc-btn fc-btn-primary">Create Assignment</a>
+        </div>
+      </div>
+
+      <div id="demo-notice-slot"></div>
+      <div id="dashboardAlert" class="fc-alert-host"></div>
+
+      <section class="fc-stats-grid" aria-label="Faculty summary metrics" id="dashboardStats"></section>
+
+      <div class="fc-grid-2">
+        <section class="fc-card" aria-labelledby="assignedCoursesHeading">
+          <div class="fc-card-header">
+            <h2 class="fc-card-title" id="assignedCoursesHeading">Assigned Courses</h2>
+            <a href="courses.html" class="fc-card-link">View All Courses →</a>
+          </div>
+          <div id="dashboardCourses" class="fc-list"></div>
+        </section>
+
+        <div>
+          <section class="fc-card" aria-labelledby="recentAnnouncementsHeading">
+            <div class="fc-card-header">
+              <h2 class="fc-card-title" id="recentAnnouncementsHeading">Recent Announcements</h2>
+              <a href="announcements.html" class="fc-card-link">Manage Announcements →</a>
+            </div>
+            <div id="dashboardAnnouncements" class="fc-list"></div>
+          </section>
+
+          <section class="fc-card" aria-labelledby="submissionSnapshotHeading">
+            <div class="fc-card-header">
+              <h2 class="fc-card-title" id="submissionSnapshotHeading">Student Submissions Overview</h2>
+              <a href="submissions.html" class="fc-card-link">Open Submissions →</a>
+            </div>
+            <div id="dashboardSubmissions"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/faculty-api.js"></script>
+  <script src="../js/faculty-ui.js"></script>
+  <script src="../js/faculty-dashboard.js"></script>
+</body>
+</html>

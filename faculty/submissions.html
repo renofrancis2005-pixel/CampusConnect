@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Submissions | CampusConnect</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/faculty.css">
+</head>
+<body data-required-role="faculty"
+      data-data-url="../data/data.json"
+      data-login-url="../login.html"
+      data-access-denied-url="../access-denied.html">
+  <div id="app-header"></div>
+  <div class="app-layout">
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+    <main class="app-main">
+      <div class="fc-page-header">
+        <div class="fc-page-title-group">
+          <nav class="fc-breadcrumb" aria-label="Breadcrumb">
+            <a href="assignments.html">Assignments</a>
+            <span aria-hidden="true">/</span>
+            <span>Student Submissions</span>
+          </nav>
+          <h1>Student Submissions</h1>
+          <p class="fc-page-subtitle">Track Submitted, Late, and Pending student submissions across your assignments.</p>
+        </div>
+        <div class="fc-header-actions">
+          <a href="assignments.html" class="fc-btn fc-btn-secondary">← Back to Assignments</a>
+        </div>
+      </div>
+
+      <div id="demo-notice-slot"></div>
+      <div id="submissionsAlert" class="fc-alert-host"></div>
+
+      <section class="fc-stats-grid" aria-label="Submission summary" id="submissionStats"></section>
+
+      <section class="fc-card" aria-labelledby="submissionsTableHeading">
+        <div class="fc-card-header">
+          <h2 class="fc-card-title" id="submissionsTableHeading">Submission Records</h2>
+        </div>
+
+        <div class="fc-toolbar">
+          <div class="fc-field fc-field-grow">
+            <label for="subAssignmentFilter">Assignment</label>
+            <select id="subAssignmentFilter" class="fc-select">
+              <option value="all">All Assignments</option>
+            </select>
+          </div>
+          <div class="fc-field">
+            <label for="subCourseFilter">Course</label>
+            <select id="subCourseFilter" class="fc-select">
+              <option value="all">All Courses</option>
+            </select>
+          </div>
+          <div class="fc-field">
+            <label for="subStatusFilter">Status</label>
+            <select id="subStatusFilter" class="fc-select">
+              <option value="all">All Statuses</option>
+              <option value="Submitted">Submitted</option>
+              <option value="Late">Late</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </div>
+          <div class="fc-field fc-field-grow">
+            <label for="subSearchInput">Search Student</label>
+            <input type="search" id="subSearchInput" class="fc-input" placeholder="Search name or roll number...">
+          </div>
+          <div class="fc-field">
+            <button type="button" id="resetSubmissionFilters" class="fc-btn fc-btn-secondary">Reset</button>
+          </div>
+        </div>
+
+        <div id="submissionsContainer" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Submission Details Modal -->
+  <div id="submissionDetailModal" class="fc-modal" role="dialog" aria-modal="true" aria-labelledby="subModalTitle" hidden>
+    <div class="fc-modal-dialog">
+      <div class="fc-modal-header">
+        <div>
+          <span id="subModalCourse" class="fc-course-code"></span>
+          <h2 id="subModalTitle">Submission Details</h2>
+        </div>
+        <button type="button" class="fc-modal-close" data-modal-close aria-label="Close submission details">×</button>
+      </div>
+      <div id="subModalBody"></div>
+      <div class="fc-modal-footer">
+        <button type="button" class="fc-btn fc-btn-secondary" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/faculty-api.js"></script>
+  <script src="../js/faculty-ui.js"></script>
+  <script src="../js/faculty-submissions.js"></script>
+</body>
+</html>
+
