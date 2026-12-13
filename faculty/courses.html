@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Courses | CampusConnect</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/faculty.css">
+</head>
+<body data-required-role="faculty"
+      data-data-url="../data/data.json"
+      data-login-url="../login.html"
+      data-access-denied-url="../access-denied.html">
+  <div id="app-header"></div>
+  <div class="app-layout">
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+    <main class="app-main">
+      <div class="fc-page-header">
+        <div class="fc-page-title-group">
+          <h1>My Courses</h1>
+          <p class="fc-page-subtitle">View your assigned courses, enrolled student rosters, and schedules.</p>
+        </div>
+        <div class="fc-header-actions">
+          <a href="attendance.html" class="fc-btn fc-btn-secondary">Take Attendance</a>
+          <a href="assignments.html" class="fc-btn fc-btn-primary">Manage Assignments</a>
+        </div>
+      </div>
+
+      <div id="demo-notice-slot"></div>
+      <div id="coursesAlert" class="fc-alert-host"></div>
+
+      <section class="fc-card" aria-label="Course filters">
+        <div class="fc-toolbar">
+          <div class="fc-field fc-field-grow">
+            <label for="courseSearch">Search Courses</label>
+            <input type="search" id="courseSearch" class="fc-input" placeholder="Search by course code, title, department, or room...">
+          </div>
+          <div class="fc-field">
+            <label for="departmentFilter">Department</label>
+            <select id="departmentFilter" class="fc-select">
+              <option value="all">All Departments</option>
+            </select>
+          </div>
+          <div class="fc-field">
+            <label for="semesterFilter">Semester</label>
+            <select id="semesterFilter" class="fc-select">
+              <option value="all">All Semesters</option>
+            </select>
+          </div>
+          <div class="fc-field">
+            <button type="button" id="resetCourseFilters" class="fc-btn fc-btn-secondary">Reset</button>
+          </div>
+        </div>
+        <div id="courseResultCount" class="fc-subtext"></div>
+      </section>
+
+      <section id="coursesContainer" class="fc-course-grid" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <!-- Course Details Modal -->
+  <div id="courseDetailsModal" class="fc-modal" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle" hidden>
+    <div class="fc-modal-dialog">
+      <div class="fc-modal-header">
+        <div>
+          <span id="courseModalCode" class="fc-course-code"></span>
+          <h2 id="courseModalTitle">Course Details</h2>
+        </div>
+        <button type="button" class="fc-modal-close" data-modal-close aria-label="Close course details">×</button>
+      </div>
+      <div id="courseModalBody"></div>
+      <div class="fc-modal-footer">
+        <button type="button" class="fc-btn fc-btn-secondary" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/faculty-api.js"></script>
+  <script src="../js/faculty-ui.js"></script>
+  <script src="../js/faculty-courses.js"></script>
+</body>
+</html>
+

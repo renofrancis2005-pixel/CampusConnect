@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Announcements | CampusConnect</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/faculty.css">
+</head>
+<body data-required-role="faculty"
+      data-data-url="../data/data.json"
+      data-login-url="../login.html"
+      data-access-denied-url="../access-denied.html">
+  <div id="app-header"></div>
+  <div class="app-layout">
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+    <main class="app-main">
+      <div class="fc-page-header">
+        <div class="fc-page-title-group">
+          <h1>Announcements</h1>
+          <p class="fc-page-subtitle">Publish important updates to your classes or the campus community.</p>
+        </div>
+      </div>
+
+      <div id="demo-notice-slot"></div>
+      <div id="announcementsAlert" class="fc-alert-host"></div>
+
+      <div class="fc-split-layout">
+        <section class="fc-card" aria-labelledby="createAnnouncementHeading">
+          <div class="fc-card-header">
+            <h2 class="fc-card-title" id="createAnnouncementHeading">Publish Announcement</h2>
+          </div>
+
+          <form id="announcementForm" novalidate>
+            <div class="fc-field">
+              <label for="annTitle">Announcement Title</label>
+              <input type="text" id="annTitle" class="fc-input" placeholder="e.g., Practical Exam Schedule Update" maxlength="120" required>
+              <span class="fc-field-error" id="annTitleError"></span>
+            </div>
+
+            <div class="fc-field">
+              <label for="annAudience">Intended Audience</label>
+              <select id="annAudience" class="fc-select" required>
+                <option value="">Select audience...</option>
+                <option value="all">All Students &amp; Faculty</option>
+                <option value="students">All Students</option>
+                <option value="faculty">Faculty Only</option>
+              </select>
+              <span class="fc-field-error" id="annAudienceError"></span>
+            </div>
+
+            <div class="fc-field">
+              <label for="annMessage">Message</label>
+              <textarea id="annMessage" class="fc-textarea" placeholder="Write clear details, dates, room numbers, or instructions..." maxlength="1500" required></textarea>
+              <span class="fc-field-error" id="annMessageError"></span>
+            </div>
+
+            <div class="fc-form-actions">
+              <button type="submit" id="publishAnnouncementBtn" class="fc-btn fc-btn-primary">Publish Announcement</button>
+              <button type="reset" id="resetAnnouncementBtn" class="fc-btn fc-btn-secondary">Clear</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="fc-card" aria-labelledby="publishedAnnouncementsHeading">
+          <div class="fc-card-header">
+            <h2 class="fc-card-title" id="publishedAnnouncementsHeading">Published Announcements</h2>
+          </div>
+
+          <div class="fc-toolbar">
+            <div class="fc-field fc-field-grow">
+              <label for="annSearch">Search Announcements</label>
+              <input type="search" id="annSearch" class="fc-input" placeholder="Search title, message, or author...">
+            </div>
+            <div class="fc-field">
+              <label for="annAudienceFilter">Filter Audience</label>
+              <select id="annAudienceFilter" class="fc-select">
+                <option value="all">All Visible</option>
+                <option value="mine">Published by Me</option>
+                <option value="students">All Students</option>
+                <option value="faculty">Faculty Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="announcementsList" class="fc-list" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteAnnouncementModal" class="fc-modal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle" hidden>
+    <div class="fc-modal-dialog">
+      <div class="fc-modal-header">
+        <h2 id="deleteModalTitle">Delete Announcement</h2>
+        <button type="button" class="fc-modal-close" data-modal-close aria-label="Close delete confirmation">×</button>
+      </div>
+      <p id="deleteModalMessage">Are you sure you want to delete this announcement? This action cannot be undone.</p>
+      <div class="fc-modal-footer">
+        <button type="button" class="fc-btn fc-btn-secondary" data-modal-close>Cancel</button>
+        <button type="button" id="confirmDeleteAnnouncementBtn" class="fc-btn fc-btn-danger-solid">Delete Announcement</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/faculty-api.js"></script>
+  <script src="../js/faculty-ui.js"></script>
+  <script src="../js/faculty-announcements.js"></script>
+</body>
+</html>
+

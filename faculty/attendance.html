@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Management | CampusConnect</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/faculty.css">
+</head>
+<body data-required-role="faculty"
+      data-data-url="../data/data.json"
+      data-login-url="../login.html"
+      data-access-denied-url="../access-denied.html">
+  <div id="app-header"></div>
+  <div class="app-layout">
+    <aside id="app-sidebar" class="app-sidebar"></aside>
+    <main class="app-main">
+      <div class="fc-page-header">
+        <div class="fc-page-title-group">
+          <h1>Attendance Management</h1>
+          <p class="fc-page-subtitle">Record daily student attendance by course and review attendance history.</p>
+        </div>
+      </div>
+
+      <div id="demo-notice-slot"></div>
+      <div id="attendanceAlert" class="fc-alert-host"></div>
+
+      <section class="fc-card" aria-labelledby="markAttendanceHeading">
+        <div class="fc-card-header">
+          <h2 class="fc-card-title" id="markAttendanceHeading">Mark Class Attendance</h2>
+        </div>
+
+        <form id="attendanceForm" novalidate>
+          <div class="fc-toolbar">
+            <div class="fc-field fc-field-grow">
+              <label for="attCourseSelect">Select Course</label>
+              <select id="attCourseSelect" class="fc-select" required>
+                <option value="">Choose a course...</option>
+              </select>
+            </div>
+            <div class="fc-field">
+              <label for="attDateInput">Attendance Date</label>
+              <input type="date" id="attDateInput" class="fc-input" required>
+            </div>
+          </div>
+
+          <div id="duplicateWarningSlot" class="fc-alert-host"></div>
+
+          <div id="attendanceRosterSection"></div>
+
+          <div class="fc-form-actions" id="attendanceFormActions" hidden>
+            <button type="submit" id="saveAttendanceBtn" class="fc-btn fc-btn-primary">Save Attendance</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="fc-card" aria-labelledby="attendanceHistoryHeading">
+        <div class="fc-card-header">
+          <h2 class="fc-card-title" id="attendanceHistoryHeading">Attendance History</h2>
+        </div>
+
+        <div class="fc-toolbar">
+          <div class="fc-field fc-field-grow">
+            <label for="historyCourseFilter">Filter by Course</label>
+            <select id="historyCourseFilter" class="fc-select">
+              <option value="all">All Assigned Courses</option>
+            </select>
+          </div>
+          <div class="fc-field">
+            <label for="historyDateFilter">Filter by Date</label>
+            <input type="date" id="historyDateFilter" class="fc-input">
+          </div>
+          <div class="fc-field">
+            <button type="button" id="resetHistoryFilters" class="fc-btn fc-btn-secondary">Reset</button>
+          </div>
+        </div>
+
+        <div id="attendanceHistoryContainer"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Attendance Session Details Modal -->
+  <div id="attendanceDetailModal" class="fc-modal" role="dialog" aria-modal="true" aria-labelledby="attModalTitle" hidden>
+    <div class="fc-modal-dialog">
+      <div class="fc-modal-header">
+        <div>
+          <span id="attModalCourse" class="fc-course-code"></span>
+          <h2 id="attModalTitle">Attendance Record Details</h2>
+        </div>
+        <button type="button" class="fc-modal-close" data-modal-close aria-label="Close attendance details">×</button>
+      </div>
+      <div id="attModalBody"></div>
+      <div class="fc-modal-footer">
+        <button type="button" class="fc-btn fc-btn-secondary" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/faculty-api.js"></script>
+  <script src="../js/faculty-ui.js"></script>
+  <script src="../js/faculty-attendance.js"></script>
+</body>
+</html>
+

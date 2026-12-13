@@ -1,0 +1,208 @@
+{
+  "students": [
+    {"id": 3, "rollNumber": "STU-2026-001", "name": "Student User", "email": "student@campus.com", "department": "Computer Science", "semester": "Semester 5"},
+    {"id": 101, "rollNumber": "STU-2026-002", "name": "Aarav Sharma", "email": "aarav.sharma@campus.com", "department": "Computer Science", "semester": "Semester 5"},
+    {"id": 102, "rollNumber": "STU-2026-003", "name": "Priya Nair", "email": "priya.nair@campus.com", "department": "Computer Science", "semester": "Semester 5"},
+    {"id": 103, "rollNumber": "STU-2026-004", "name": "Rohan Verma", "email": "rohan.verma@campus.com", "department": "Computer Science", "semester": "Semester 5"},
+    {"id": 104, "rollNumber": "STU-2026-005", "name": "Sneha Iyer", "email": "sneha.iyer@campus.com", "department": "Information Technology", "semester": "Semester 5"},
+    {"id": 105, "rollNumber": "STU-2026-006", "name": "Kabir Mehta", "email": "kabir.mehta@campus.com", "department": "Information Technology", "semester": "Semester 3"},
+    {"id": 106, "rollNumber": "STU-2026-007", "name": "Ananya Das", "email": "ananya.das@campus.com", "department": "Computer Science", "semester": "Semester 3"},
+    {"id": 107, "rollNumber": "STU-2026-008", "name": "Vikram Rao", "email": "vikram.rao@campus.com", "department": "Data Science", "semester": "Semester 5"}
+  ],
+  "courses": [
+    {
+      "id": "CS301",
+      "code": "CS301",
+      "title": "Data Structures & Algorithms",
+      "department": "Computer Science",
+      "semester": "Semester 3",
+      "credits": 4,
+      "schedule": "Mon, Wed, Fri • 09:00 AM - 10:00 AM",
+      "room": "Block A - Room 204",
+      "facultyId": 2,
+      "facultyName": "Faculty Member",
+      "status": "Active",
+      "description": "Core algorithmic problem solving covering linear structures, trees, graphs, sorting, hashing, and complexity analysis.",
+      "studentIds": [3, 101, 102, 103, 105, 106]
+    },
+    {
+      "id": "CS502",
+      "code": "CS502",
+      "title": "Database Management Systems",
+      "department": "Computer Science",
+      "semester": "Semester 5",
+      "credits": 4,
+      "schedule": "Tue, Thu • 11:00 AM - 12:30 PM",
+      "room": "Block B - Lab 102",
+      "facultyId": 2,
+      "facultyName": "Faculty Member",
+      "status": "Active",
+      "description": "Relational modeling, SQL query optimization, normalization, transaction concurrency control, and indexing strategies.",
+      "studentIds": [3, 101, 102, 104, 107]
+    },
+    {
+      "id": "IT504",
+      "code": "IT504",
+      "title": "Web Application Development",
+      "department": "Information Technology",
+      "semester": "Semester 5",
+      "credits": 3,
+      "schedule": "Mon, Thu • 02:00 PM - 03:30 PM",
+      "room": "Tech Center - Room 305",
+      "facultyId": 2,
+      "facultyName": "Faculty Member",
+      "status": "Active",
+      "description": "Modern frontend architecture, responsive UI engineering, RESTful API design, state management, and web security fundamentals.",
+      "studentIds": [3, 103, 104, 105, 107]
+    },
+    {
+      "id": "DS501",
+      "code": "DS501",
+      "title": "Machine Learning Foundations",
+      "department": "Data Science",
+      "semester": "Semester 5",
+      "credits": 3,
+      "schedule": "Wed, Fri • 01:30 PM - 03:00 PM",
+      "room": "Block C - Seminar 108",
+      "facultyId": 2,
+      "facultyName": "Faculty Member",
+      "status": "Active",
+      "description": "Supervised and unsupervised learning, model evaluation, regression, classification, and practical feature engineering.",
+      "studentIds": [101, 102, 104, 107]
+    }
+  ],
+  "attendance": [
+    {
+      "id": "ATT-20261209-CS301",
+      "courseId": "CS301",
+      "date": "2026-12-09",
+      "facultyId": 2,
+      "recordedAt": "2026-12-09T09:15:00",
+      "records": [
+        {"studentId": 3, "status": "Present"},
+        {"studentId": 101, "status": "Present"},
+        {"studentId": 102, "status": "Present"},
+        {"studentId": 103, "status": "Absent"},
+        {"studentId": 105, "status": "Present"},
+        {"studentId": 106, "status": "Present"}
+      ]
+    },
+    {
+      "id": "ATT-20261210-CS502",
+      "courseId": "CS502",
+      "date": "2026-12-10",
+      "facultyId": 2,
+      "recordedAt": "2026-12-10T11:20:00",
+      "records": [
+        {"studentId": 3, "status": "Present"},
+        {"studentId": 101, "status": "Absent"},
+        {"studentId": 102, "status": "Present"},
+        {"studentId": 104, "status": "Present"},
+        {"studentId": 107, "status": "Present"}
+      ]
+    },
+    {
+      "id": "ATT-20261211-IT504",
+      "courseId": "IT504",
+      "date": "2026-12-11",
+      "facultyId": 2,
+      "recordedAt": "2026-12-11T14:10:00",
+      "records": [
+        {"studentId": 3, "status": "Present"},
+        {"studentId": 103, "status": "Present"},
+        {"studentId": 104, "status": "Absent"},
+        {"studentId": 105, "status": "Present"},
+        {"studentId": 107, "status": "Present"}
+      ]
+    }
+  ],
+  "assignments": [
+    {
+      "id": "ASG-1001",
+      "title": "Binary Search Tree & AVL Rotations",
+      "description": "Implement BST insertion, deletion, and AVL balancing rotations with time complexity analysis for each operation.",
+      "courseId": "CS301",
+      "facultyId": 2,
+      "deadline": "2026-12-10T23:59",
+      "maxMarks": 100,
+      "createdAt": "2026-12-01T10:00:00"
+    },
+    {
+      "id": "ASG-1002",
+      "title": "ER Diagram & 3NF Normalization Lab",
+      "description": "Design a normalized relational schema up to Third Normal Form for a university library system and include SQL DDL scripts.",
+      "courseId": "CS502",
+      "facultyId": 2,
+      "deadline": "2026-12-18T23:59",
+      "maxMarks": 50,
+      "createdAt": "2026-12-05T14:30:00"
+    },
+    {
+      "id": "ASG-1003",
+      "title": "Responsive Portal Layout & Fetch API",
+      "description": "Build an accessible dashboard page using semantic HTML, CSS Grid/Flexbox, and modular JavaScript API services.",
+      "courseId": "IT504",
+      "facultyId": 2,
+      "deadline": "2026-12-20T23:59",
+      "maxMarks": 100,
+      "createdAt": "2026-12-07T09:45:00"
+    }
+  ],
+  "submissions": [
+    {"id": "SUB-2001", "assignmentId": "ASG-1001", "courseId": "CS301", "studentId": 3, "status": "Submitted", "submittedAt": "2026-12-09T18:20:00", "fileName": "student_bst_avl.zip", "remarks": "Includes unit tests for LL, RR, LR, and RL rotations."},
+    {"id": "SUB-2002", "assignmentId": "ASG-1001", "courseId": "CS301", "studentId": 101, "status": "Submitted", "submittedAt": "2026-12-10T15:40:00", "fileName": "aarav_avl_tree.pdf", "remarks": "Completed all rotation test cases."},
+    {"id": "SUB-2003", "assignmentId": "ASG-1001", "courseId": "CS301", "studentId": 102, "status": "Late", "submittedAt": "2026-12-11T08:12:00", "fileName": "priya_bst_solution.zip", "remarks": "Submitted after midnight deadline due to lab upload issue."},
+    {"id": "SUB-2004", "assignmentId": "ASG-1001", "courseId": "CS301", "studentId": 103, "status": "Pending", "submittedAt": null, "fileName": null, "remarks": ""},
+    {"id": "SUB-2005", "assignmentId": "ASG-1001", "courseId": "CS301", "studentId": 105, "status": "Submitted", "submittedAt": "2026-12-10T21:05:00", "fileName": "kabir_dsa_lab3.zip", "remarks": "All traversals and balancing verified."},
+    {"id": "SUB-2006", "assignmentId": "ASG-1001", "courseId": "CS301", "studentId": 106, "status": "Late", "submittedAt": "2026-12-11T10:30:00", "fileName": "ananya_avl.zip", "remarks": "Added complexity table in README."},
+    {"id": "SUB-2007", "assignmentId": "ASG-1002", "courseId": "CS502", "studentId": 3, "status": "Submitted", "submittedAt": "2026-12-11T16:45:00", "fileName": "library_schema_3nf.sql", "remarks": "Tested on PostgreSQL 16."},
+    {"id": "SUB-2008", "assignmentId": "ASG-1002", "courseId": "CS502", "studentId": 101, "status": "Pending", "submittedAt": null, "fileName": null, "remarks": ""},
+    {"id": "SUB-2009", "assignmentId": "ASG-1002", "courseId": "CS502", "studentId": 102, "status": "Submitted", "submittedAt": "2026-12-12T09:10:00", "fileName": "priya_dbms_er.pdf", "remarks": "Includes ER diagram and DDL statements."},
+    {"id": "SUB-2010", "assignmentId": "ASG-1002", "courseId": "CS502", "studentId": 104, "status": "Pending", "submittedAt": null, "fileName": null, "remarks": ""},
+    {"id": "SUB-2011", "assignmentId": "ASG-1002", "courseId": "CS502", "studentId": 107, "status": "Pending", "submittedAt": null, "fileName": null, "remarks": ""},
+    {"id": "SUB-2012", "assignmentId": "ASG-1003", "courseId": "IT504", "studentId": 3, "status": "Pending", "submittedAt": null, "fileName": null, "remarks": ""},
+    {"id": "SUB-2013", "assignmentId": "ASG-1003", "courseId": "IT504", "studentId": 103, "status": "Submitted", "submittedAt": "2026-12-11T19:00:00", "fileName": "rohan_portal_ui.zip", "remarks": "Responsive breakpoints tested."},
+    {"id": "SUB-2014", "assignmentId": "ASG-1003", "courseId": "IT504", "studentId": 104, "status": "Pending", "submittedAt": null, "fileName": null, "remarks": ""},
+    {"id": "SUB-2015", "assignmentId": "ASG-1003", "courseId": "IT504", "studentId": 105, "status": "Pending", "submittedAt": null, "fileName": null, "remarks": ""},
+    {"id": "SUB-2016", "assignmentId": "ASG-1003", "courseId": "IT504", "studentId": 107, "status": "Pending", "submittedAt": null, "fileName": null, "remarks": ""}
+  ],
+  "announcements": [
+    {
+      "id": "ANN-3001",
+      "title": "DBMS Lab Assessment Schedule",
+      "message": "The practical SQL evaluation for CS502 will be conducted in Block B Lab 102 next Tuesday. Please bring your lab records.",
+      "audienceType": "course",
+      "audienceLabel": "CS502 - Database Management Systems",
+      "courseId": "CS502",
+      "authorId": 2,
+      "authorName": "Faculty Member",
+      "authorRole": "faculty",
+      "createdAt": "2026-12-11T15:30:00"
+    },
+    {
+      "id": "ANN-3002",
+      "title": "Extra Doubt-Clearing Session for DSA",
+      "message": "An optional problem-solving session on AVL trees and graph traversals will be held this Friday at 4:00 PM in Block A Room 204.",
+      "audienceType": "course",
+      "audienceLabel": "CS301 - Data Structures & Algorithms",
+      "courseId": "CS301",
+      "authorId": 2,
+      "authorName": "Faculty Member",
+      "authorRole": "faculty",
+      "createdAt": "2026-12-10T10:15:00"
+    },
+    {
+      "id": "ANN-3003",
+      "title": "Winter Semester End-Term Exam Guidelines",
+      "message": "Students and faculty are advised to review the updated academic calendar and project submission deadlines posted by the Examination Cell.",
+      "audienceType": "all",
+      "audienceLabel": "All Students & Faculty",
+      "courseId": null,
+      "authorId": 1,
+      "authorName": "College Admin",
+      "authorRole": "admin",
+      "createdAt": "2026-12-08T09:00:00"
+    }
+  ]
+}
+
