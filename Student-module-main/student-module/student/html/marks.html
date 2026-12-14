@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Marks</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', sans-serif; }
+body { background:#f1f5f9; }
+.dashboard-container { display:flex; flex-direction:row-reverse; min-height:100vh; }
+#sidebar { width:240px; background:#1e293b; color:white; padding:20px; height:100vh; position:sticky; top:0; flex-shrink:0; }
+#sidebar h2 { color:#3b82f6; font-size:22px; margin-bottom:20px; }
+#sidebar a { display:block; color:#cbd5e1; text-decoration:none; padding:12px 14px; border-radius:8px; margin-bottom:6px; }
+#sidebar a.active { background:#3b82f6; color:white; font-weight:600; }
+#sidebar button { width:100%; background:transparent; border:1px solid #475569; color:white; padding:10px; border-radius:8px; margin-top:15px; cursor:pointer; }
+.main-content { flex:1; padding:25px; min-width:0; }
+#header { background:white; padding:15px 20px; border-radius:12px; display:flex; justify-content:space-between; margin-bottom:20px; box-shadow:0 2px 8px rgba(0,0,0,0.05); }
+.about { background:linear-gradient(90deg,#1e293b,#3b82f6); color:white; padding:22px; border-radius:16px; margin-bottom:20px; text-align:center; }
+.about p { color:#cbd5e1; margin-top:6px; }
+.cards { display:flex; gap:15px; margin-bottom:20px; flex-wrap:wrap; }
+.card { background:white; padding:20px; border-radius:16px; flex:1; min-width:180px; text-align:center; box-shadow:0 4px 15px rgba(0,0,0,0.06); border:1px solid #e2e8f0; }
+.card h4 { font-size:13px; color:#64748b; }
+.card p { font-size:26px; font-weight:bold; margin-top:5px; }
+.student-card { display:flex; align-items:center; gap:15px; text-align:left; }
+.avatar { width:70px; height:70px; background:#3b82f6; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:bold; flex-shrink:0; }
+.panel { background:white; padding:22px; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.06); }
+.table-wrap { overflow-x:auto; margin-top:14px; }
+table { width:100%; border-collapse:collapse; }
+th { background:#1e293b; color:white; padding:13px 12px; text-align:left; font-size:14px; }
+td { padding:13px 12px; border-bottom:1px solid #eee; font-size:14px; }
+.grade-a { background:#dcfce7; color:#166534; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:600; }
+.grade-b { background:#fef3c7; color:#92400e; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:600; }
+.grade-c { background:#fee2e2; color:#dc2626; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:600; }
+.progress { width:110px; height:9px; background:#e2e8f0; border-radius:10px; overflow:hidden; }
+.progress div { height:100%; border-radius:10px; }
+@media(max-width:768px){ .dashboard-container{flex-direction:column-reverse;} #sidebar{width:100%;height:auto;position:static;} .student-card{flex-direction:column;text-align:center;} }
+</style>
+</head>
+<body>
+<div class="dashboard-container">
+    <aside id="sidebar">
+        <h2>Campus Portal</h2>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="attendance.html">Attendance</a>
+        <a href="assignments.html">Assignments</a>
+        <a href="marks.html" class="active">Marks</a>
+        <a href="profile.html">Profile</a>
+        <button onclick="alert('Logged out')">Logout</button>
+    </aside>
+
+    <main class="main-content">
+        <header id="header"><strong>Welcome to Campus Portal</strong><span>bhuvii123@gmail.com</span></header>
+
+        <section class="about"><h2>🏆 Student Marks</h2><p>Examination Results - Academic Achievement</p></section>
+
+        <div class="cards">
+            <div class="card student-card">
+                <div class="avatar" id="avatarLetter">B</div>
+                <div><h3 id="studentName">Bhuvii</h3><p style="font-size:14px; color:#64748b; font-weight:400;">Student Performance</p></div>
+            </div>
+            <div class="card"><h4>Total Marks</h4><p id="totalMarks">0 / 0</p></div>
+            <div class="card"><h4>Percentage</h4><p id="totalPercent" style="color:#16a34a;">0%</p></div>
+            <div class="card"><h4>Grade</h4><p id="totalGrade">-</p></div>
+        </div>
+
+        <section class="panel">
+            <h3>Subject Wise Marks</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Subject</th><th>Maximum Marks</th><th>Obtained Marks</th><th>Percentage</th><th>Progress</th><th>Grade</th></tr></thead>
+                    <tbody id="marksTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+// DATA - Inga ye iruku, vera file vendaam
+// Un marks ah inga maathidu
+let student = { name: "Bhuvii", email: "bhuvii123@gmail.com" };
+let marks = [
+  { subject: "📘 English", max: 100, obtained: 90 },
+  { subject: "💻 Computer Science", max: 100, obtained: 95 },
+  { subject: "📐 Mathematics", max: 100, obtained: 85 },
+  { subject: "🗄️ Database", max: 100, obtained: 90 },
+  { subject: "🌐 Web Technology", max: 100, obtained: 90 }
+];
+
+function getGrade(pct){
+  if(pct >= 90) return "A+";
+  if(pct >= 80) return "A";
+  if(pct >= 70) return "B";
+  if(pct >= 60) return "C";
+  if(pct >= 50) return "D";
+  return "F";
+}
+function getGradeClass(pct){
+  if(pct >= 80) return "grade-a";
+  if(pct >= 60) return "grade-b";
+  return "grade-c";
+}
+
+document.getElementById("avatarLetter").textContent = student.name.charAt(0);
+document.getElementById("studentName").textContent = student.name;
+
+let totalMax = 0, totalObtained = 0;
+marks.forEach(m => { totalMax += m.max; totalObtained += m.obtained; });
+const totalPct = totalMax > 0 ? (totalObtained/totalMax*100) : 0;
+
+document.getElementById("totalMarks").textContent = totalObtained + " / " + totalMax;
+document.getElementById("totalPercent").textContent = totalPct.toFixed(1) + "%";
+document.getElementById("totalGrade").textContent = getGrade(totalPct);
+
+document.getElementById("marksTable").innerHTML = marks.map(m => {
+  const pct = (m.obtained/m.max*100).toFixed(1);
+  const grade = getGrade(pct);
+  const color = pct >= 80 ? "#22c55e" : pct >= 60 ? "#f59e0b" : "#ef4444";
+  return `<tr>
+    <td><strong>${m.subject}</strong></td>
+    <td>${m.max}</td>
+    <td style="font-weight:600;">${m.obtained}</td>
+    <td>${pct}%</td>
+    <td><div class="progress"><div style="width:${pct}%;background:${color}"></div></div></td>
+    <td><span class="${getGradeClass(pct)}">${grade}</span></td>
+  </tr>`;
+}).join("");
+</script>
+</body>
+</html>
