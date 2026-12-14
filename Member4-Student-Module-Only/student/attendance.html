@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance</title>
+
+    <link rel="stylesheet" href="../css/student.css">
+
+    <style>
+        .attendance-banner {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .attendance-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .attendance-card {
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+    </style>
+</head>
+
+<body data-required-role="student" data-login-url="../login.html" data-access-denied-url="../access-denied.html">
+
+<header>
+    <h1>📅 Attendance Management</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="attendance.html">Attendance</a>
+        <a href="assignments.html">Assignments</a>
+        <a href="marks.html">Marks</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <h2>My Attendance</h2>
+
+    <!-- Attendance Banner Image -->
+    <img
+        class="attendance-banner"
+        src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1200"
+        alt="Students in classroom"
+    >
+
+    <div class="card attendance-card">
+
+        <img
+            class="attendance-image"
+            src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800"
+            alt="Student studying">
+
+        <h3>Overall Attendance</h3>
+
+        <p class="percentage">95%</p>
+
+        <p>Present: 95 Days</p>
+        <p>Absent: 5 Days</p>
+
+        <div class="progress">
+            <div class="progress-bar" style="width:95%"></div>
+        </div>
+
+    </div>
+
+    <h2>Attendance Details</h2>
+
+    <table>
+        <tr>
+            <th>Subject</th>
+            <th>Total Classes</th>
+            <th>Present</th>
+            <th>Percentage</th>
+        </tr>
+
+        <tr>
+            <td>Computer Science</td>
+            <td>40</td>
+            <td>38</td>
+            <td>95%</td>
+        </tr>
+
+        <tr>
+            <td>English</td>
+            <td>40</td>
+            <td>36</td>
+            <td>90%</td>
+        </tr>
+
+        <tr>
+            <td>Mathematics</td>
+            <td>40</td>
+            <td>39</td>
+            <td>97.5%</td>
+        </tr>
+    </table>
+
+</main>
+
+<script src="../js/student.js"></script>
+
+<script src="../js/auth.js"></script>
+<script>protectPage();</script>
+</body>
+</html>

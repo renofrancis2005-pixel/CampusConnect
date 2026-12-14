@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignments</title>
+
+    <link rel="stylesheet" href="../css/student.css">
+
+    <style>
+        .assignment-banner {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .assignment-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .assignment-card {
+            padding: 20px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body data-required-role="student" data-login-url="../login.html" data-access-denied-url="../access-denied.html">
+
+<header>
+    <h1>📝 Assignments</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="attendance.html">Attendance</a>
+        <a href="assignments.html">Assignments</a>
+        <a href="marks.html">Marks</a>
+        <a href="profile.html">Profile</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <h2>My Assignments</h2>
+
+    <!-- Assignment Banner -->
+    <img
+        class="assignment-banner"
+        src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200"
+        alt="Student working on assignments">
+
+    <div class="cards">
+
+        <!-- HTML Project -->
+        <div class="card assignment-card">
+
+            <img
+                class="assignment-image"
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800"
+                alt="Web development project">
+
+            <h3>HTML Project</h3>
+            <p>Subject: Web Technology</p>
+            <p>Due Date: 15 December 2026</p>
+
+            <span class="status pending">Pending</span>
+
+        </div>
+
+        <!-- Java Programming -->
+        <div class="card assignment-card">
+
+            <img
+                class="assignment-image"
+                src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=800"
+                alt="Java programming code">
+
+            <h3>Java Programming</h3>
+            <p>Subject: Programming</p>
+            <p>Due Date: 18 December 2026</p>
+
+            <span class="status completed">Completed</span>
+
+        </div>
+
+        <!-- Database Project -->
+        <div class="card assignment-card">
+
+            <img
+                class="assignment-image"
+                src="https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=800"
+                alt="Database project">
+
+            <h3>Database Project</h3>
+            <p>Subject: DBMS</p>
+            <p>Due Date: 20 December 2026</p>
+
+            <span class="status pending">Pending</span>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script src="../js/student.js"></script>
+
+<script src="../js/auth.js"></script>
+<script>protectPage();</script>
+</body>
+</html>
